@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rCamMonitor Downloads</title>
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #0f1115;
+      color: #e6e8ee;
+      line-height: 1.5;
+    }
+    main { max-width: 880px; margin: 0 auto; padding: 48px 20px 64px; }
+    h1 { font-size: 2rem; margin: 0 0 8px; }
+    p.lead { color: #a3a9b8; margin: 0 0 32px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+    section.card {
+      background: #181b22;
+      border: 1px solid #272b36;
+      border-radius: 12px;
+      padding: 20px;
+    }
+    h2 { font-size: 1.15rem; margin: 0 0 8px; }
+    section.card p { color: #a3a9b8; margin: 0 0 16px; font-size: 0.95rem; }
+    a.btn {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 8px;
+      background: #3b82f6;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    a.btn:hover { background: #2563eb; }
+    .note {
+      margin-top: 24px;
+      background: #14171d;
+      border: 1px dashed #2f3442;
+      border-radius: 12px;
+      padding: 16px 20px;
+      color: #a3a9b8;
+    }
+    .note strong { color: #e6e8ee; }
+    footer { margin-top: 40px; color: #6b7280; font-size: 0.85rem; }
+    footer a { color: #93b4f5; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>rCamMonitor</h1>
+    <p class="lead">Download the latest desktop builds. Desktop apps check for updates automatically.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>macOS</h2>
+        <p>Disk image (.dmg) for macOS.</p>
+        <a class="btn" href="https://github.com/mjoconr/rCamMonitor-releases/releases/latest">Download for macOS</a>
+      </section>
+
+      <section class="card">
+        <h2>Windows</h2>
+        <p>Installer (.msi or .exe) for Windows.</p>
+        <a class="btn" href="https://github.com/mjoconr/rCamMonitor-releases/releases/latest">Download for Windows</a>
+      </section>
+
+      <section class="card">
+        <h2>Linux</h2>
+        <p>AppImage or .deb package for Linux.</p>
+        <a class="btn" href="https://github.com/mjoconr/rCamMonitor-releases/releases/latest">Download for Linux</a>
+      </section>
+    </div>
+
+    <div class="note">
+      <strong>iOS:</strong> iOS is distributed via TestFlight invite. Ask for an invite to install the iPhone app.
+    </div>
+
+    <footer>
+      All releases: <a href="https://github.com/mjoconr/rCamMonitor-releases/releases">github.com/mjoconr/rCamMonitor-releases/releases</a>
+    </footer>
+  </main>
+</body>
+</html>
