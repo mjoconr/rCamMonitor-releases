@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rCamMonitor Manual</title>
+  <link rel="stylesheet" href="../site.css">
+</head>
+<body>
+  <header class="topnav">
+    <a class="brand" href="../index.html">rCamMonitor</a>
+    <a href="../index.html">Downloads</a>
+    <a class="active" href="./">Manual</a>
+  </header>
+
+  <div class="manual">
+    <nav class="side" aria-label="Manual sections">
+      <ol>
+        <li><a href="#installing">1. Installing</a></li>
+        <li><a href="#first-launch">2. First launch and your personal vault</a></li>
+        <li><a href="#shared-vaults">3. Joining a shared vault</a></li>
+        <li><a href="#adding-cameras">4. Adding a camera</a></li>
+        <li><a href="#live-view">5. Live view</a></li>
+        <li><a href="#ptz">6. PTZ controls</a></li>
+        <li><a href="#panels">7. Panels</a></li>
+        <li><a href="#direct-relayed">8. Direct and Relayed</a></li>
+        <li><a href="#sync">9. The sync button</a></li>
+        <li><a href="#updates">10. Updates</a></li>
+      </ol>
+    </nav>
+
+    <article>
+      <h1>rCamMonitor user manual</h1>
+      <p class="lead">A first-pass guide to installing rCamMonitor, setting up vaults, and watching and controlling cameras. Items marked <span class="todo">TODO</span> still need checking.</p>
+
+      <section id="installing">
+        <h2>1. Installing</h2>
+        <h3>macOS, Windows and Linux</h3>
+        <ol>
+          <li>Open the <a href="../index.html">downloads page</a> and choose the latest release for your system.</li>
+          <li><strong>macOS:</strong> open the <code>.dmg</code> and drag rCamMonitor to Applications. <span class="todo">TODO: confirm the exact macOS file name and any first-open prompt.</span></li>
+          <li><strong>Windows:</strong> run the installer (<code>.msi</code> or <code>.exe</code>). <span class="todo">TODO: confirm which Windows installer is published.</span></li>
+          <li><strong>Linux:</strong> use the AppImage or <code>.deb</code> package. <span class="todo">TODO: confirm which Linux packages are published.</span></li>
+        </ol>
+        <h3>iOS</h3>
+        <p>The iPhone and iPad app is distributed via TestFlight invite. Ask the person who shared the app with you for an invite, install TestFlight from the App Store, then install rCamMonitor from the invite.</p>
+      </section>
+
+      <section id="first-launch">
+        <h2>2. First launch and your personal vault</h2>
+        <p>Camera names, credentials, PTZ presets and panels are stored in an encrypted vault on your device.</p>
+        <p>When no vault exists yet, the welcome screen offers three choices:</p>
+        <ul>
+          <li><strong>Create New Vault</strong> — enter a <em>New vault passphrase</em> and choose <strong>Create Vault</strong>. This creates your own personal vault on this device.</li>
+          <li><strong>Join Existing Vault</strong> — join a vault that is already synced, using an invite code or the server URL, vault ID and token, plus the vault passphrase.</li>
+          <li><strong>Try Demo Mode</strong> — look at sample cameras without opening a vault or contacting a real camera.</li>
+        </ul>
+        <p>On later launches the app asks you to <strong>Unlock vault</strong> with your passphrase. If your device supports it, you can tick <strong>Enable Quick Unlock on this device</strong>, and later unlock with Quick Unlock or biometrics.</p>
+        <p>There is no password reset, so keep your passphrase somewhere safe. <strong>Settings → Backup &amp; recovery</strong> can print an emergency sheet.</p>
+      </section>
+
+      <section id="shared-vaults">
+        <h2>3. Joining a shared vault</h2>
+        <p>A shared vault holds cameras and panels that a group of people use together. Each shared vault has its own passphrase. Joining one does not change your personal vault.</p>
+        <h3>Get an invite</h3>
+        <p>The vault admin opens <strong>Settings → Shared Vaults</strong>, chooses <strong>Invite</strong> next to the vault, and shares the QR code or uses <strong>Copy Invite Code</strong>. The invite code starts with <code>rvault-invite:v1:</code>. The admin sends the shared vault passphrase separately; it is never part of the invite.</p>
+        <h3>Join on your device</h3>
+        <ol>
+          <li>Open <strong>Settings → Shared Vaults</strong> and choose <strong>Join with Invite</strong>.</li>
+          <li>On a phone, tap <strong>Scan Invite QR Code</strong> and point the camera at the QR code. On desktop, paste the invite code into <strong>Invite code</strong>.</li>
+          <li>If you were given the server URL, shared vault ID and sync token instead of an invite, open <strong>Enter server details manually</strong> and fill them in. Example server address: <code>https://sync.example.com</code>.</li>
+          <li>Enter the <strong>Shared passphrase</strong>.</li>
+          <li>Optionally open <strong>Options</strong> to set your token label or a display name for the vault.</li>
+          <li>Choose <strong>Join</strong>. The shared vault's cameras and panels download to your device.</li>
+        </ol>
+        <p>Repeat for each shared vault you have been invited to.</p>
+        <p>Shared cameras and panels show a badge with the shared vault's name. If your role is Viewer or Operator, a role badge is shown and camera settings cannot be edited.</p>
+      </section>
+
+      <section id="adding-cameras">
+        <h2>4. Adding a camera</h2>
+        <ol>
+          <li>Open <strong>Cameras</strong> and choose <strong>Add Camera</strong>.</li>
+          <li>Enter a <strong>Name</strong>, for example <code>Front Gate</code>.</li>
+          <li>Choose how the camera is reached:
+            <ul>
+              <li><strong>ONVIF:</strong> enter the <strong>Host / IP</strong> (for example <code>192.0.2.10</code>) and port, plus the camera username and password. <strong>Probe 80 / 8080</strong> checks the camera and shows its manufacturer. <strong>Scan Network</strong> looks for ONVIF cameras and fills in the host.</li>
+              <li><strong>RTSP:</strong> enter an <code>rtsp://</code> URL in <strong>Stream URL</strong>.</li>
+              <li><strong>HTTP MJPEG:</strong> enter an <code>http://</code> or <code>https://</code> MJPEG URL in <strong>Stream URL</strong>. An MJPEG URL is enough on its own; ONVIF and RTSP are not required for those cameras.</li>
+            </ul>
+          </li>
+          <li>Set <strong>Aspect</strong> to <strong>Fit</strong>, <strong>Stretch</strong> or <strong>Zoom</strong>.</li>
+          <li>Set <strong>Rotation</strong> to <strong>0°</strong>, <strong>90°</strong>, <strong>180°</strong> or <strong>270°</strong> if the camera is mounted sideways or upside down.</li>
+          <li>Optionally change <strong>RTSP transport</strong>: <strong>Auto (TCP first)</strong>, <strong>TCP</strong> or <strong>UDP</strong>. TCP is usually what cameras behind a VPN or NAT need.</li>
+          <li>If the camera can pan, tilt or zoom, tick <strong>PTZ Camera</strong>. You can then set pan/tilt and zoom speeds, the pan/tilt tap step, and the maximum optical zoom.</li>
+          <li>Choose <strong>Save</strong>.</li>
+        </ol>
+        <p>When editing an existing camera you can also choose default stream profiles for the single-camera view and for panel tiles, re-check the camera's identity, and mark the current network or subnet as local.</p>
+      </section>
+
+      <section id="live-view">
+        <h2>5. Live view</h2>
+        <p>Open a camera from the <strong>Cameras</strong> grid to see its live view. The camera name and a connection badge appear at the top. The controls along the bottom are:</p>
+        <ul>
+          <li><strong>Snapshot</strong> (camera icon) saves a still picture and shows “Snapshot saved”. Saved pictures are listed under <strong>Snapshots</strong>, where you can step through them, zoom, download or delete them.</li>
+          <li><strong>Mute / Unmute</strong> (speaker icon) turns the camera's audio on or off. It is disabled when the stream has no audio.</li>
+          <li><strong>PTZ controls</strong> shows or hides the PTZ pad on PTZ cameras.</li>
+          <li><strong>••• (More)</strong> opens a menu with:
+            <ul>
+              <li>the camera's stream profiles, so you can pick the stream quality; the saved default is marked <em>default</em>, and you can save the current profile as the default or go back to the default;</li>
+              <li><strong>Stream Info</strong> — profile, picture size, audio, and camera details;</li>
+              <li><strong>Reload</strong>;</li>
+              <li><strong>Edit Camera</strong>;</li>
+              <li><strong>Manage presets</strong> on PTZ cameras.</li>
+            </ul>
+          </li>
+        </ul>
+        <p><strong>Fit</strong>, <strong>Stretch</strong> and <strong>Zoom</strong> buttons change how the picture fills the view. Fit shows the whole picture, Stretch fills the pane, and Zoom fills the pane by cropping.</p>
+        <p>Use the close button at the top left to go back. On desktop, the pop-out button opens the camera in a separate window.</p>
+      </section>
+
+      <section id="ptz">
+        <h2>6. PTZ controls</h2>
+        <p>On a camera marked as a PTZ camera, open the PTZ controls from the bottom toolbar.</p>
+        <ul>
+          <li><strong>Pad:</strong> the arrow buttons tilt up and down and pan left and right. A short tap moves one step; holding moves continuously. The centre button stops all movement.</li>
+          <li><strong>Zoom:</strong> <strong>⊕</strong> zooms in and <strong>⊖</strong> zooms out. A tap steps by 1X; holding zooms continuously. The current zoom is shown between them.</li>
+          <li><strong>Presets:</strong> saved positions appear as buttons. Tap one to move the camera there. <strong>+ Save Current Position</strong> saves where the camera is pointing now under a name you choose.</li>
+          <li><strong>Home:</strong> the <strong>⌂</strong> button moves the camera to its Home position. <strong>Set as Home</strong> saves the current position as Home.</li>
+          <li><strong>Manage presets:</strong> in the ••• menu, rename a preset, set it as Home, or delete it.</li>
+        </ul>
+      </section>
+
+      <section id="panels">
+        <h2>7. Panels</h2>
+        <p>A panel shows several cameras together in a grid.</p>
+        <ol>
+          <li>In the sidebar, choose <strong>+ New Panel Window</strong> and give the panel a name, for example <code>Yard</code>. On desktop the new panel opens in its own window.</li>
+          <li>Drag a camera card from the <strong>Cameras</strong> grid and drop it onto the panel, either on the panel card in the <strong>Panels</strong> list or onto the open panel. An empty panel shows “Drop cameras here from the Cameras grid”.</li>
+        </ol>
+        <p><span class="todo">TODO: confirm how cameras are added to a panel on iPhone, where drag and drop may not be available.</span></p>
+        <p>On desktop the panel toolbar has:</p>
+        <ul>
+          <li><strong>‹ Panels</strong> (Back) returns to the panels list.</li>
+          <li>A layout choice: <strong>Auto</strong>, <strong>2×2</strong>, <strong>3×3</strong> or <strong>4×4</strong>.</li>
+          <li>Panel audio: <strong>Audio off</strong>, <strong>Selected tile</strong> or <strong>Focused tile</strong>.</li>
+          <li><strong>Hide controls</strong> and <strong>Expanded</strong>.</li>
+        </ul>
+        <p>On a phone, the <strong>×</strong> button closes the panel, a menu switches between panels, and the gear button shows the panel settings.</p>
+        <p>Right-click a tile for <strong>Edit Camera…</strong>, an aspect choice, or <strong>Open Full Screen</strong>. In <strong>Edit Camera / Pane</strong> you can change which camera the tile shows, its aspect, and its stream.</p>
+      </section>
+
+      <section id="direct-relayed">
+        <h2>8. Direct and Relayed</h2>
+        <p>In the live view, the badge next to the camera name shows how the app is connected to the camera:</p>
+        <ul>
+          <li><strong>Direct</strong> — connected over the local network.</li>
+          <li><strong>Relayed</strong> — connected through the relay hub.</li>
+          <li><strong>Offline</strong> — the camera is unreachable.</li>
+        </ul>
+        <p>A camera that has a relay connects through the relay first. A camera without a relay connects directly.</p>
+      </section>
+
+      <section id="sync">
+        <h2>9. The sync button</h2>
+        <p>The <strong>Sync</strong> button keeps vaults in step with the sync server. On desktop it is at the top of the main view; on a phone it is in the bottom tab bar. It shows <em>Syncing…</em> while a sync runs, a check mark after a successful sync, and a dot if sync failed. If sync is not set up, it reads “Set up sync”.</p>
+        <p>Choosing it starts a sync and opens <strong>Settings → Sync</strong>, where sync activity is shown. Next to it, the sync status line also opens the sync activity.</p>
+      </section>
+
+      <section id="updates">
+        <h2>10. Updates</h2>
+        <p><strong>Settings → About</strong> shows the installed version and build number.</p>
+        <p>New desktop builds are published on the <a href="https://github.com/mjoconr/rCamMonitor-releases/releases/latest">latest release</a> page and linked from the <a href="../index.html">downloads page</a>. iOS updates arrive through TestFlight.</p>
+        <p><span class="todo">TODO: automatic desktop updates are not in the app yet. This section will describe how updates are offered once the updater is added.</span></p>
+      </section>
+    </article>
+  </div>
+</body>
+</html>
