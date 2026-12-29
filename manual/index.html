@@ -31,16 +31,16 @@
 
     <article>
       <h1>rCamMonitor user manual</h1>
-      <p class="lead">A first-pass guide to installing rCamMonitor, setting up vaults, and watching and controlling cameras. Items marked <span class="todo">TODO</span> still need checking.</p>
+      <p class="lead">A guide to installing rCamMonitor, setting up vaults, and watching and controlling cameras.</p>
 
       <section id="installing">
         <h2>1. Installing</h2>
         <h3>macOS, Windows and Linux</h3>
         <ol>
           <li>Open the <a href="../index.html">downloads page</a> and choose the latest release for your system.</li>
-          <li><strong>macOS:</strong> open the <code>.dmg</code> and drag rCamMonitor to Applications. <span class="todo">TODO: confirm the exact macOS file name and any first-open prompt.</span></li>
-          <li><strong>Windows:</strong> run the installer (<code>.msi</code> or <code>.exe</code>). <span class="todo">TODO: confirm which Windows installer is published.</span></li>
-          <li><strong>Linux:</strong> use the AppImage or <code>.deb</code> package. <span class="todo">TODO: confirm which Linux packages are published.</span></li>
+          <li><strong>macOS:</strong> download the disk image, named <code>rCamMonitor_&lt;version&gt;_x64.dmg</code>. The current file is <a href="https://github.com/mjoconr/rCamMonitor-releases/releases/download/v0.1.0/rCamMonitor_0.1.0_x64.dmg"><code>rCamMonitor_0.1.0_x64.dmg</code></a> for Intel Macs (x86_64). Open it, drag rCamMonitor to the Applications folder, then eject the disk image. The app is signed and notarized. The first time you open it from Applications, macOS may say that rCamMonitor is an app downloaded from the Internet and ask whether you are sure you want to open it. Choose <strong>Open</strong>.</li>
+          <li><strong>Windows:</strong> when a Windows build is available, download the installer named <code>rCamMonitor_&lt;version&gt;_x64-setup.exe</code>. If the release provides an MSI package instead, it is named <code>rCamMonitor_&lt;version&gt;_x64_en-US.msi</code>. Run the installer and allow it if Windows User Account Control asks whether the app can make changes to your device. Windows installers are currently not code-signed, so Windows SmartScreen may show “Windows protected your PC”. If you downloaded the installer from the rCamMonitor releases page, choose <strong>More info</strong>, then <strong>Run anyway</strong>. Version 0.1.0 does not include a Windows installer.</li>
+          <li><strong>Linux:</strong> when a Linux build is available, download the AppImage named <code>rCamMonitor_&lt;version&gt;_amd64.AppImage</code>. Open its <strong>Properties</strong> in your file manager and enable running it as a program, or run <code>chmod +x rCamMonitor_*.AppImage</code> in a terminal. Then open the file or run it with <code>./rCamMonitor_&lt;version&gt;_amd64.AppImage</code>. If your file manager asks whether to run the file, choose <strong>Run</strong>. No <code>.deb</code> package is published. Version 0.1.0 does not include a Linux build.</li>
         </ol>
         <h3>iOS</h3>
         <p>The iPhone and iPad app is distributed via TestFlight invite. Ask the person who shared the app with you for an invite, install TestFlight from the App Store, then install rCamMonitor from the invite.</p>
@@ -138,7 +138,7 @@
           <li>In the sidebar, choose <strong>+ New Panel Window</strong> and give the panel a name, for example <code>Yard</code>. On desktop the new panel opens in its own window.</li>
           <li>Drag a camera card from the <strong>Cameras</strong> grid and drop it onto the panel, either on the panel card in the <strong>Panels</strong> list or onto the open panel. An empty panel shows “Drop cameras here from the Cameras grid”.</li>
         </ol>
-        <p><span class="todo">TODO: confirm how cameras are added to a panel on iPhone, where drag and drop may not be available.</span></p>
+        <p>On iPhone, adding cameras to a panel is drag only: drag the camera card from the <strong>Cameras</strong> grid onto the panel.</p>
         <p>On desktop the panel toolbar has:</p>
         <ul>
           <li><strong>‹ Panels</strong> (Back) returns to the panels list.</li>
@@ -171,7 +171,14 @@
         <h2>10. Updates</h2>
         <p><strong>Settings → About</strong> shows the installed version and build number.</p>
         <p>New desktop builds are published on the <a href="https://github.com/mjoconr/rCamMonitor-releases/releases/latest">latest release</a> page and linked from the <a href="../index.html">downloads page</a>. iOS updates arrive through TestFlight.</p>
-        <p><span class="todo">TODO: automatic desktop updates are not in the app yet. This section will describe how updates are offered once the updater is added.</span></p>
+        <h3>Desktop auto-updates</h3>
+        <p>The macOS, Windows and Linux apps check for updates when they start and every six hours while open. When a newer version is available, a banner shows <strong>Update available: v…</strong> with the new version number.</p>
+        <ul>
+          <li>Choose <strong>Install &amp; Restart</strong> to download and install the signed update and restart rCamMonitor.</li>
+          <li>Choose <strong>Dismiss</strong> to hide the banner for that version.</li>
+        </ul>
+        <p>To check manually, open <strong>Settings → General</strong> and choose <strong>Check for updates</strong> under <strong>App updates</strong>. If the app is current, it shows “Up to date.” If an update is available, the update banner appears again.</p>
+        <p>Versions of the desktop app released before auto-updates were added need to be updated once by downloading and installing the current version from the <a href="../index.html">downloads page</a>. Later versions update from within the app. Demo Mode does not check for or install updates.</p>
       </section>
     </article>
   </div>
