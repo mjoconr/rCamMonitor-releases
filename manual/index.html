@@ -5,6 +5,56 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>rCamMonitor Manual</title>
   <link rel="stylesheet" href="../site.css">
+<style>
+    .np { font-size: 1.15rem; line-height: 1.6; }
+    .manual article { min-width: 0; }
+    .np-how { margin: 0 0 16px; padding-left: 22px; }
+    .np-how li { margin: 6px 0; font-size: 1.25rem; }
+    .np-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    .np-diagram { margin: 0 0 28px; }
+    .np-flow { display: grid; grid-template-columns: 0.9fr auto 1.2fr auto 1.1fr; gap: 12px; align-items: center; background: #14171d; border: 1px solid #272b36; border-radius: 12px; padding: 16px; }
+    .np-col { display: flex; flex-direction: column; gap: 12px; }
+    .np-box { border: 2px solid #3f9d6d; background: #1b2e25; border-radius: 12px; padding: 12px 10px; text-align: center; color: #f2f4f8; }
+    .np-box strong { display: block; font-size: 1.15rem; line-height: 1.3; }
+    .np-box span { display: block; font-size: 1rem; line-height: 1.35; margin-top: 4px; color: #d5d9e2; }
+    .np-adminbox { border-color: #3b82f6; background: #1d2a3a; }
+    .np-shared { border-color: #d9a441; background: #2e2618; }
+    .np-down, .np-arrow { text-align: center; color: #93b4f5; font-size: 1.8rem; line-height: 1; font-weight: 700; }
+    @media (max-width: 700px) {
+      .np-flow { grid-template-columns: 1fr; }
+      .np-arrow { transform: rotate(90deg); }
+    }
+    .np-block { background: #14171d; border: 1px solid #272b36; border-radius: 14px; padding: 22px 22px 16px; margin: 0 0 32px; }
+    .np-admin { border-top: 6px solid #3b82f6; }
+    .np-user { border-top: 6px solid #3f9d6d; }
+    .np .np-head { font-size: 2.1rem; line-height: 1.2; margin: 0 0 16px; color: #f2f4f8; }
+    .np .np-sub { font-size: 1.45rem; margin: 22px 0 10px; color: #e6e8ee; }
+    .np-steps { list-style: none; counter-reset: np; margin: 0; padding: 0; }
+    .np-steps > li { counter-increment: np; position: relative; padding: 0 0 26px 58px; }
+    .np-steps > li::before { content: counter(np); position: absolute; left: 0; top: 2px; width: 44px; height: 44px; border-radius: 50%; background: #3b82f6; color: #fff; font-weight: 700; font-size: 1.35rem; display: flex; align-items: center; justify-content: center; }
+    .np .np-step { font-size: 1.4rem; line-height: 1.45; margin: 6px 0 12px; color: #f2f4f8; }
+    .np .np-after { margin: 4px 0 6px 58px; }
+    .np-steps figure { margin: 0; }
+    .np, .np-block, .np-steps, .np-steps > li, .np-steps figure { min-width: 0; max-width: 100%; }
+    .np-steps img { display: block; max-width: 100%; height: auto; border: 1px solid #2b3040; border-radius: 10px; }
+    .np-steps img[src*="phone-"] { max-width: min(340px, 100%); }
+    .np-steps img[src*="dialog"], .np-steps img[src*="members"], .np-steps img[src*="invite"] { max-width: min(560px, 100%); }
+    .np-cmd { background: #0f1115; border: 1px solid #2b3040; border-radius: 8px; padding: 10px 12px; margin: 0; max-width: 100%; }
+    .np-cmd code { background: none; border: 0; padding: 0; font-size: 1.05rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .np .np-note { font-size: 0.95rem; color: #8b91a1; margin: 6px 0 0; }
+    .np-table { width: 100%; border-collapse: collapse; margin: 0 0 8px; font-size: 1.25rem; }
+    .np-table th, .np-table td { text-align: left; padding: 12px; border-bottom: 1px solid #272b36; vertical-align: top; color: #e6e8ee; }
+    .np-table th { color: #a3a9b8; }
+    @media (max-width: 520px) {
+      .np-block { padding: 16px 12px 12px; }
+      .np .np-head { font-size: 1.8rem; }
+      .np .np-step { font-size: 1.25rem; }
+      .np-steps > li { padding-left: 48px; }
+      .np .np-after { margin-left: 0; }
+      .np-table { font-size: 1.1rem; }
+      .np-table th, .np-table td { padding: 10px 6px; }
+    }
+  </style>
 </head>
 <body>
   <header class="topnav">
@@ -26,6 +76,7 @@
         <li><a href="#direct-relayed">8. Direct and Relayed</a></li>
         <li><a href="#sync">9. The sync button</a></li>
         <li><a href="#updates">10. Updates</a></li>
+        <li><a href="#new-person">11. Setting up a new person</a></li>
       </ol>
     </nav>
 
@@ -180,6 +231,113 @@
         <p>To check manually, open <strong>Settings → General</strong> and choose <strong>Check for updates</strong> under <strong>App updates</strong>. If the app is current, it shows “Up to date.” If an update is available, the update banner appears again.</p>
         <p>Versions of the desktop app released before auto-updates were added need to be updated once by downloading and installing the current version from the <a href="../index.html">downloads page</a>. Later versions update from within the app. Demo Mode does not check for or install updates.</p>
       </section>
+
+      <section id="new-person" class="np">
+        <h2>11. Setting up a new person</h2>
+        <ul class="np-how">
+          <li>Each person has their <strong>own vault</strong>. It syncs their devices.</li>
+          <li>A <strong>shared vault</strong> holds the cameras you share with them.</li>
+        </ul>
+        <figure class="np-diagram" aria-labelledby="np-diagram-desc">
+          <p id="np-diagram-desc" class="np-sr">The admin makes the person's own vault invite and a shared vault invite. The person's laptop joins both. The person's phone joins the own vault, and the shared cameras follow.</p>
+          <div class="np-flow">
+            <div class="np-box np-adminbox"><strong>Admin</strong><span>makes the invites</span></div>
+            <div class="np-arrow" aria-hidden="true">→</div>
+            <div class="np-col">
+              <div class="np-box np-own"><strong>Person's own vault</strong><span>invite → Settings → Sync</span></div>
+              <div class="np-box np-shared"><strong>Shared vault</strong><span>cameras, invite → Shared</span></div>
+            </div>
+            <div class="np-arrow" aria-hidden="true">→</div>
+            <div class="np-col">
+              <div class="np-box np-own"><strong>Person's laptop</strong><span>joins both vaults</span></div>
+              <div class="np-down" aria-hidden="true">↓</div>
+              <div class="np-box np-own"><strong>Person's phone</strong><span>shared cameras follow</span></div>
+            </div>
+          </div>
+        </figure>
+
+        <div class="np-block np-admin" id="new-person-admin">
+          <h3 class="np-head">For the admin</h3>
+          <ol class="np-steps">
+            <li>
+              <p class="np-step">On the server, make the person's own sync invite.</p>
+              <pre class="np-cmd"><code>sudo rvault-sync-server invite create --app rCamMonitor --label "Example Laptop"</code></pre>
+            </li>
+            <li>
+              <p class="np-step">Open <strong>Settings → Shared</strong>. Click <strong>Create Shared Vault</strong>.</p>
+              <figure><img src="images/admin-1-create-button.png" alt="Settings, Shared tab, with the Create Shared Vault button outlined in red." width="756" height="347" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Enter a name and shared passphrase. Click <strong>Create</strong>.</p>
+              <figure><img src="images/admin-2-create-dialog.png" alt="Create shared vault dialog with a name filled in, a shared passphrase field, and the Create button outlined in red." width="500" height="417" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Open the <strong>Cameras</strong> tab. Click <strong>Add Cameras…</strong>.</p>
+              <figure><img src="images/admin-3-add-cameras.png" alt="Shared vault card on the Cameras tab, with the Add Cameras button outlined in red." width="726" height="322" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Open the <strong>Access</strong> tab. Click <strong>Members</strong>.</p>
+              <figure><img src="images/admin-4-access.png" alt="Shared vault card on the Access tab, with the Members button outlined in red." width="726" height="559" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Click <strong>+ Add Member</strong>. Pick a role. Click <strong>Save Members</strong>.</p>
+              <figure><img src="images/admin-5-members.png" alt="Members dialog listing example members, with the + Add Member button outlined in red." width="780" height="389" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Click <strong>Invite</strong> on the <strong>Access</strong> tab, then <strong>Copy Invite Code</strong>.</p>
+              <figure><img src="images/admin-6-invite.png" alt="Invite dialog with a QR code for an example shared vault, and the Copy Invite Code button outlined in red." width="580" height="640" loading="lazy"></figure>
+            </li>
+          </ol>
+          <p class="np-step np-after">Send the invite by email. Send the passphrase by text or phone.</p>
+        </div>
+
+        <div class="np-block np-user" id="new-person-user">
+          <h3 class="np-head">For the new person</h3>
+          <h4 class="np-sub">On your laptop</h4>
+          <ol class="np-steps">
+            <li>
+              <p class="np-step">Open <strong>Settings → Sync</strong>. Paste your invite and passphrase. Click <strong>Connect with Invite</strong>.</p>
+              <figure>
+                <img src="images/person-1-sync.png" alt="Settings, Sync tab, with the Connect / Invite card. The Invite code field, Vault passphrase field and Connect with Invite button are outlined in red." width="756" height="1048" loading="lazy">
+                <figcaption class="np-note">The Sync tab layout is being updated in an upcoming version.</figcaption>
+              </figure>
+            </li>
+            <li>
+              <p class="np-step">Open <strong>Settings → Shared</strong>. Click <strong>Join with Invite</strong>.</p>
+              <figure><img src="images/person-2-shared.png" alt="Settings, Shared tab, with the Join with Invite button outlined in red." width="756" height="347" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Paste the shared invite. Enter the shared passphrase. Click <strong>Join</strong>.</p>
+              <figure><img src="images/person-3-join-dialog.png" alt="Join shared vault dialog with an example invite pasted and the message Invite ready — sync.example.com. The Shared passphrase field and Join button are outlined in red." width="500" height="552" loading="lazy"></figure>
+            </li>
+          </ol>
+          <h4 class="np-sub">On your phone</h4>
+          <ol class="np-steps">
+            <li>
+              <p class="np-step">On the welcome screen, tap <strong>Join Existing Vault</strong>.</p>
+              <figure><img src="images/phone-1-welcome.png" alt="Phone welcome screen with the Join Existing Vault button outlined in red." width="374" height="351" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Use your own invite and passphrase. Tap <strong>Join and pull cameras</strong>.</p>
+              <figure><img src="images/phone-2-join.png" alt="Phone Join Existing Vault screen with an example invite pasted and Invite ready — sync.example.com shown. Scan QR Code, the invite field, Vault passphrase and Join and pull cameras are outlined in red." width="374" height="639" loading="lazy"></figure>
+            </li>
+          </ol>
+          <p class="np-step np-after">Your shared cameras appear by themselves. No second invite needed.</p>
+        </div>
+
+        <div class="np-block" id="new-person-help">
+          <h3 class="np-head">Problems?</h3>
+          <table class="np-table">
+            <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td>Shared invite pasted in <strong>Sync</strong></td><td>Use <strong>Shared → Join with Invite</strong></td></tr>
+              <tr><td>“wrong vault passphrase”</td><td>Check which passphrase. Retype it.</td></tr>
+              <tr><td>Shared cameras disappeared</td><td>Access was removed. Ask the admin.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
     </article>
   </div>
 </body>
