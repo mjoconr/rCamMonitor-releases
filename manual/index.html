@@ -312,6 +312,30 @@
       <section id="members" class="np">
         <h2>12. Members: sharing cameras with other people</h2>
 
+        <div class="np-block np-admin" id="members-before">
+          <h3 class="np-head">Before you invite</h3>
+          <ol class="np-steps">
+            <li>
+              <p class="np-step">Open <strong>Settings → Shared</strong>. Click <strong>Create Shared Vault</strong>.</p>
+              <figure><img src="images/share-before-1.png" alt="Settings, Shared tab, with the Create Shared Vault button outlined in red." width="756" height="347" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Enter a name and shared passphrase. Click <strong>Create</strong>.</p>
+              <figure><img class="np-dialog" src="images/share-before-2.png" alt="Create shared vault dialog with the example name Example Site cameras. The Name field, Shared passphrase field and Create button are outlined in red." width="500" height="417" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">On the shared vault, open <strong>Cameras</strong>. Click <strong>Add Cameras…</strong>.</p>
+              <figure><img src="images/share-before-3.png" alt="Example shared vault on the Cameras tab, with the Add Cameras button outlined in red." width="726" height="322" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Tick the cameras. Click the green <strong>Move</strong> button.</p>
+              <figure><img class="np-dialog" src="images/share-before-4.png" alt="Add cameras dialog with the example camera Storage Hall ticked and the Move 1 Camera button outlined in red." width="540" height="411" loading="lazy"></figure>
+            </li>
+          </ol>
+          <p class="np-step">Each new person also needs their own sync invite code from the sync server.</p>
+          <pre class="np-cmd"><code>sudo rvault-sync-server invite create --app rCamMonitor --label "&lt;name&gt;'s laptop"</code></pre>
+        </div>
+
         <div class="np-block np-admin" id="members-invite">
           <h3 class="np-head">Invite someone</h3>
           <ol class="np-steps">
