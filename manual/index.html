@@ -55,6 +55,14 @@
       .np-table { font-size: 1.1rem; }
       .np-table th, .np-table td { padding: 10px 6px; }
     }
+    .np-steps img[src*="one-admin-1"], .np-steps img[src*="one-remove"], .np-steps img[src*="one-open"], .np-steps img[src*="one-finish"] { max-width: min(728px, 100%); }
+    .np-steps img[src*="one-"] { max-width: min(100%, var(--natural-width, 728px)); }
+    .np-steps img[src*="one-admin-2"], .np-steps img[src*="one-admin-3"], .np-steps img[src*="one-admin-4"], .np-steps img[src*="one-member-"] { max-width: min(584px, 100%); }
+    .np-details summary { cursor: pointer; color: #d5d9e2; font-size: 1.25rem; }
+    .np-details[open] summary { margin-bottom: 20px; }
+    .np-plain { margin-top: 24px; }
+    .np-plain > li { padding-left: 0; padding-bottom: 0; }
+    .np-plain > li::before { display: none; }
   </style>
 </head>
 <body>
@@ -102,6 +110,7 @@
       <section id="first-launch">
         <h2>2. First launch and your personal vault</h2>
         <p>Camera names, credentials, PTZ presets and panels are stored in an encrypted vault on your device.</p>
+        <p>Invited to shared cameras? <a href="#members-join">Join with your code</a>.</p>
         <p>When no vault exists yet, the welcome screen offers three choices:</p>
         <ul>
           <li><strong>Create New Vault</strong> — enter a <em>New vault passphrase</em> and choose <strong>Create Vault</strong>. This creates your own personal vault on this device.</li>
@@ -112,22 +121,10 @@
         <p>There is no password reset, so keep your passphrase somewhere safe. <strong>Settings → Backup &amp; recovery</strong> can print an emergency sheet.</p>
       </section>
 
-      <section id="shared-vaults">
+      <section id="shared-vaults" class="np">
         <h2>3. Joining a shared vault</h2>
-        <p>A shared vault holds cameras and panels that a group of people use together. Each shared vault has its own passphrase. Joining one does not change your personal vault.</p>
-        <h3>Get an invite</h3>
-        <p>The vault admin opens <strong>Settings → Shared Vaults</strong>, chooses <strong>Invite</strong> next to the vault, and shares the QR code or uses <strong>Copy Invite Code</strong>. The shared vault code starts with <code>rvault-join:v1:</code>. (Your own account code, used in Settings → Sync, starts with <code>rvault-invite:v1:</code>.) The admin sends the shared vault passphrase separately; it is never part of the invite.</p>
-        <h3>Join on your device</h3>
-        <ol>
-          <li>Open <strong>Settings → Shared Vaults</strong> and choose <strong>Join with Invite</strong>.</li>
-          <li>On a phone, tap <strong>Scan Invite QR Code</strong> and point the camera at the QR code. On desktop, paste the invite code into <strong>Invite code</strong>.</li>
-          <li>If you were given the server URL, shared vault ID and sync token instead of an invite, open <strong>Enter server details manually</strong> and fill them in. Example server address: <code>https://sync.example.com</code>.</li>
-          <li>Enter the <strong>Shared passphrase</strong>.</li>
-          <li>Optionally open <strong>Options</strong> to set your token label or a display name for the vault.</li>
-          <li>Choose <strong>Join</strong>. The shared vault's cameras and panels download to your device.</li>
-        </ol>
-        <p>Repeat for each shared vault you have been invited to.</p>
-        <p>Shared cameras and panels show a badge with the shared vault's name. If your role is Viewer or Operator, a role badge is shown and camera settings cannot be edited.</p>
+        <p class="np-step">Want to invite someone? <a href="#members-invite">Invite with one code</a>.</p>
+        <p class="np-step">Got an invite? <a href="#members-join">Join with your code</a>.</p>
       </section>
 
       <section id="adding-cameras">
@@ -236,64 +233,24 @@
 
       <section id="new-person" class="np">
         <h2>11. Setting up a new person</h2>
-        <ul class="np-how">
-          <li>Each person has their <strong>own vault</strong>. It syncs their devices.</li>
-          <li>A <strong>shared vault</strong> holds the cameras you share with them.</li>
-        </ul>
-        <figure class="np-diagram" aria-labelledby="np-diagram-desc">
-          <p id="np-diagram-desc" class="np-sr">The admin makes the person's own vault invite and a shared vault invite. The person's laptop joins both. The person's phone joins the own vault, and the shared cameras follow.</p>
+        <figure class="np-diagram" aria-label="One invite code">
           <div class="np-flow">
-            <div class="np-box np-adminbox"><strong>Admin</strong><span>makes the invites</span></div>
+            <div class="np-box np-adminbox"><strong>Admin</strong><span>sends one code</span><span>texts one password</span></div>
             <div class="np-arrow" aria-hidden="true">→</div>
-            <div class="np-col">
-              <div class="np-box np-own"><strong>Person's own vault</strong><span>invite → Settings → Sync</span></div>
-              <div class="np-box np-shared"><strong>Shared vault</strong><span>cameras, invite → Shared</span></div>
-            </div>
+            <div class="np-box np-own"><strong>New person</strong><span>pastes the code once</span></div>
             <div class="np-arrow" aria-hidden="true">→</div>
-            <div class="np-col">
-              <div class="np-box np-own"><strong>Person's laptop</strong><span>joins both vaults</span></div>
-              <div class="np-down" aria-hidden="true">↓</div>
-              <div class="np-box np-own"><strong>Person's phone</strong><span>shared cameras follow</span></div>
-            </div>
+            <div class="np-box np-shared"><strong>Done</strong><span>own vault + shared cameras</span></div>
           </div>
         </figure>
 
         <div class="np-block np-admin" id="new-person-admin">
           <h3 class="np-head">For the admin</h3>
-          <p class="np-step">To invite people or remove them, see <a href="#members">12. Members</a>.</p>
+          <p class="np-step"><a href="#members-invite">Invite someone</a></p>
         </div>
 
         <div class="np-block np-user" id="new-person-user">
           <h3 class="np-head">For the new person</h3>
-          <h4 class="np-sub">On your laptop</h4>
-          <ol class="np-steps">
-            <li>
-              <p class="np-step">Open <strong>Settings → Sync</strong>. Paste your invite and master password. Click <strong>Connect &amp; Sync</strong>.</p>
-              <figure>
-                <img src="images/person-1-sync.png" alt="Settings, Sync tab, with the Use an Invite Code card. The Invite code field, Master password field and Connect &amp; Sync button are outlined in red." width="860" height="1365" loading="lazy">
-              </figure>
-            </li>
-            <li>
-              <p class="np-step">Open <strong>Settings → Shared</strong>. Click <strong>Join with Invite</strong>.</p>
-              <figure><img src="images/person-2-shared.png" alt="Settings, Shared tab, with the Join with Invite button outlined in red." width="756" height="347" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Paste the shared invite. Enter the shared passphrase. Click <strong>Join</strong>.</p>
-              <figure><img class="np-dialog" src="images/share-8-join.png" alt="Join shared vault dialog with an example invite pasted and Invite ready — sync.example.com shown. The invite code field, the Shared passphrase field and the Join button are outlined in red." width="500" height="567" loading="lazy"></figure>
-            </li>
-          </ol>
-          <h4 class="np-sub">On your phone</h4>
-          <ol class="np-steps">
-            <li>
-              <p class="np-step">On the welcome screen, tap <strong>Join Existing Vault</strong>.</p>
-              <figure><img src="images/phone-1-welcome.png" alt="Phone welcome screen with the Join Existing Vault button outlined in red." width="374" height="351" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Use your own invite and passphrase. Tap <strong>Join and pull cameras</strong>.</p>
-              <figure><img src="images/phone-2-join.png" alt="Phone Join Existing Vault screen with an example invite pasted and Invite ready — sync.example.com shown. Scan QR Code, the invite field, Vault passphrase and Join and pull cameras are outlined in red." width="374" height="639" loading="lazy"></figure>
-            </li>
-          </ol>
-          <p class="np-step np-after">Your shared cameras appear by themselves. No second invite needed.</p>
+          <p class="np-step"><a href="#members-join">Join with your code</a></p>
         </div>
 
         <div class="np-block" id="new-person-help">
@@ -301,19 +258,96 @@
           <table class="np-table">
             <thead><tr><th>Problem</th><th>Fix</th></tr></thead>
             <tbody>
-              <tr><td>Shared invite pasted in <strong>Sync</strong></td><td>Use <strong>Shared → Join with Invite</strong></td></tr>
-              <tr><td>“wrong vault passphrase”</td><td>Check which passphrase. Retype it.</td></tr>
-              <tr><td>Shared cameras disappeared</td><td>Access was removed. Ask the admin.</td></tr>
+              <tr><td>“Wrong password, 3 tries left”</td><td>Retype the password from the text.</td></tr>
+              <tr><td>Invite expired or closed</td><td>Ask the admin for a new invite.</td></tr>
             </tbody>
           </table>
+          <ol class="np-steps np-plain">
+            <li>
+              <p class="np-step">Joining stopped? Click <strong>Finish joining</strong>.</p>
+              <figure><img src="images/one-finish.png" alt="Settings showing Finish joining because a shared vault has not joined yet. The Finish joining button is outlined in red." width="752" height="174" loading="lazy"></figure>
+            </li>
+          </ol>
         </div>
       </section>
 
       <section id="members" class="np">
         <h2>12. Members: sharing cameras with other people</h2>
 
-        <div class="np-block np-admin" id="members-before">
-          <h3 class="np-head">Before you invite</h3>
+        <div class="np-block np-admin" id="members-invite">
+          <h3 class="np-head">Invite someone</h3>
+          <ol class="np-steps">
+            <li>
+              <p class="np-step">Open <strong>Settings → Shared</strong>. Click <strong>Invite</strong> at the bottom.</p>
+              <figure><img src="images/one-admin-1.png" alt="Settings, Shared tab, with the Invite button below the shared vaults outlined in red." width="752" height="747" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Enter a <strong>Name</strong> and <strong>Role</strong>. Tick vaults, enter each <strong>Vault passphrase</strong>, then click <strong>Create</strong>.</p>
+              <figure><img class="np-dialog" src="images/one-admin-2.png" alt="Invite member dialog for Alex, with Viewer role and Front Gate and Warehouse ticked. The Create button is outlined in red." width="504" height="459" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Click <strong>Copy code</strong>. Email the code to them.</p>
+              <figure><img class="np-dialog" src="images/one-admin-3.png" alt="Invite for Alex with an example QR code and an example password. The Copy code button is outlined in red." width="504" height="667" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step"><strong>Text</strong> them the <strong>Password</strong>. Click <strong>Done</strong>.</p>
+              <figure><img class="np-dialog" src="images/one-admin-4.png" alt="Invite for Alex with the example password outlined in red, to send separately by text." width="504" height="667" loading="lazy"></figure>
+            </li>
+          </ol>
+          <p class="np-step np-after">Invites expire after 48 hours or 5 wrong passwords.</p>
+        </div>
+
+        <div class="np-block" id="members-roles">
+          <h3 class="np-head">Which role?</h3>
+          <table class="np-table">
+            <thead><tr><th>Role</th><th>What they can do</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Viewer</strong></td><td>Watch only.</td></tr>
+              <tr><td><strong>Operator</strong></td><td>Watch and move cameras.</td></tr>
+              <tr><td><strong>Admin</strong></td><td>Edit cameras and panels. Invite and remove members.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="np-block np-user" id="members-join">
+          <h3 class="np-head">For the member: join</h3>
+          <ol class="np-steps">
+            <li>
+              <p class="np-step">Open rCamMonitor. Click <strong>Join Existing Vault</strong>.</p>
+              <figure><img class="np-dialog" src="images/one-member-1.png" alt="First-launch screen with the Join Existing Vault button outlined in red." width="584" height="343" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Paste your code. Type the <strong>Invite password</strong> from your text.</p>
+              <figure><img class="np-dialog" src="images/one-member-2.png" alt="Join screen with an example invite code pasted. The invite code and Invite password fields are outlined in red." width="584" height="591" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Choose a <strong>New master password</strong>. Click <strong>Join</strong>.</p>
+              <figure><img class="np-dialog" src="images/one-member-3.png" alt="Join screen with all example fields filled in. The Join button is outlined in red." width="584" height="591" loading="lazy"></figure>
+            </li>
+          </ol>
+          <p class="np-step np-after">Done. Your own vault and all shared cameras are ready.</p>
+        </div>
+
+        <div class="np-block np-admin" id="members-remove">
+          <h3 class="np-head">See members and remove someone</h3>
+          <ol class="np-steps">
+            <li>
+              <p class="np-step">Open <strong>Settings → Shared → Access → Members</strong>.</p>
+              <figure><img src="images/one-remove-1.png" alt="Front Gate shared vault on the Access tab, with the Members button outlined in red." width="722" height="555" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Click <strong>Revoke</strong> next to the person.</p>
+              <figure><img src="images/one-remove-2.png" alt="Members dialog listing Example Admin and Alex, with the Revoke button next to Alex outlined in red." width="784" height="371" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Cancel an unused invite: under <strong>Open invites</strong>, click <strong>Revoke</strong>.</p>
+              <figure><img src="images/one-open-invite.png" alt="Open invites list showing an example invite for Alex, with its Revoke button outlined in red." width="722" height="168" loading="lazy"></figure>
+            </li>
+          </ol>
+        </div>
+
+        <details class="np-block np-admin np-details" id="members-before">
+          <summary>No shared vault yet? Create one</summary>
           <ol class="np-steps">
             <li>
               <p class="np-step">Open <strong>Settings → Shared</strong>. Click <strong>Create Shared Vault</strong>.</p>
@@ -332,84 +366,29 @@
               <figure><img class="np-dialog" src="images/share-before-4.png" alt="Add cameras dialog with the example camera Storage Hall ticked and the Move 1 Camera button outlined in red." width="540" height="411" loading="lazy"></figure>
             </li>
           </ol>
-          <p class="np-step">Each new person also needs their own sync invite code from the sync server.</p>
+        </details>
+
+        <details class="np-block np-details" id="members-older">
+          <summary>Older invite codes</summary>
+          <p class="np-step"><code>rvault-invite:v1:</code> → <strong>Settings → Sync</strong>.</p>
+          <p class="np-step"><code>rvault-join:v1:</code> → <strong>Settings → Shared → Join with Invite</strong>, plus the shared vault passphrase.</p>
+          <p class="np-step">Old server invite:</p>
           <pre class="np-cmd"><code>sudo rvault-sync-server invite create --app rCamMonitor --label "&lt;name&gt;'s laptop"</code></pre>
-        </div>
-
-        <div class="np-block np-admin" id="members-invite">
-          <h3 class="np-head">Invite someone</h3>
-          <ol class="np-steps">
-            <li>
-              <p class="np-step">Open <strong>Settings → Shared</strong>. On the shared vault, click <strong>Access</strong>.</p>
-              <figure><img src="images/share-1-access.png" alt="Settings, Shared tab, with an example shared vault card. The Access tab on the card is outlined in red." width="756" height="705" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Click <strong>Invite</strong>.</p>
-              <figure><img src="images/share-2-button.png" alt="Shared vault card on the Access tab, with the Invite button outlined in red." width="726" height="559" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Type their name. Pick a role. Click <strong>Create</strong>.</p>
-              <figure><img class="np-dialog" src="images/share-3-name-role.png" alt="Invite dialog with the name Sam typed and the role set to Viewer. The Name field, the Role list and the Create button are outlined in red." width="580" height="357" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Click <strong>Copy Invite Code</strong>.</p>
-              <figure><img class="np-dialog" src="images/share-4-copy-code.png" alt="Invite dialog for Sam with a QR code for an example invite. The Copy Invite Code button is outlined in red." width="580" height="618" loading="lazy"></figure>
-            </li>
-          </ol>
-          <p class="np-step np-after">Send the code one way, such as by text. Send the shared passphrase another way.</p>
-          <p class="np-step np-after">Repeat once for each shared vault they should see.</p>
-        </div>
-
-        <div class="np-block" id="members-roles">
-          <h3 class="np-head">Which role?</h3>
-          <table class="np-table">
-            <thead><tr><th>Role</th><th>What they can do</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Viewer</strong></td><td>Watch cameras and snapshots. No PTZ.</td></tr>
-              <tr><td><strong>Operator</strong></td><td>Watch, and move PTZ cameras.</td></tr>
-              <tr><td><strong>Admin</strong></td><td>Watch, use PTZ, edit cameras and panels, invite and remove members.</td></tr>
-            </tbody>
-          </table>
-          <p class="np-step np-after">Most people: <strong>Viewer</strong>.</p>
-        </div>
-
-        <div class="np-block np-user" id="members-join">
-          <h3 class="np-head">For the member: join</h3>
-          <ol class="np-steps">
-            <li>
-              <p class="np-step">First set up your <strong>own vault</strong>: <a href="#new-person-user">Setting up a new person</a>.</p>
-              <figure>
-                <img src="images/person-1-sync.png" alt="Settings, Sync tab, with the Use an Invite Code card. The Invite code field, Master password field and Connect &amp; Sync button are outlined in red." width="860" height="1365" loading="lazy">
-              </figure>
-            </li>
-            <li>
-              <p class="np-step">Open <strong>Settings → Shared</strong>. Click <strong>Join with Invite</strong>.</p>
-              <figure><img src="images/share-7-join-button.png" alt="Settings, Shared tab, with the Join with Invite button outlined in red." width="756" height="347" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Paste the code. Enter the shared passphrase. Click <strong>Join</strong>.</p>
-              <figure><img class="np-dialog" src="images/share-8-join.png" alt="Join shared vault dialog with an example invite pasted and Invite ready — sync.example.com shown. The invite code field, the Shared passphrase field and the Join button are outlined in red." width="500" height="567" loading="lazy"></figure>
-            </li>
-          </ol>
-        </div>
-
-        <div class="np-block np-admin" id="members-remove">
-          <h3 class="np-head">See members and remove someone</h3>
-          <ol class="np-steps">
-            <li>
-              <p class="np-step">On the <strong>Access</strong> tab, click <strong>Members</strong>.</p>
-              <figure><img src="images/share-5-list-button.png" alt="Shared vault card on the Access tab, with the Members button outlined in red." width="726" height="559" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Click <strong>Revoke</strong> next to the person.</p>
-              <figure><img class="np-dialog" src="images/share-6-revoke.png" alt="Members dialog listing Example Admin and Sam, with the Revoke button next to Sam outlined in red." width="780" height="367" loading="lazy"></figure>
-            </li>
-          </ol>
-          <p class="np-step np-after">Revoke locks them out and deletes the shared cameras from their device.</p>
-        </div>
+        </details>
       </section>
 
     </article>
   </div>
+  <script>
+    function openLinkedDetails() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target && target.tagName === "DETAILS") {
+        target.open = true;
+        target.scrollIntoView();
+      }
+    }
+    window.addEventListener("hashchange", openLinkedDetails);
+    openLinkedDetails();
+  </script>
 </body>
 </html>
