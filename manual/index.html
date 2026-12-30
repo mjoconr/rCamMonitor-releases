@@ -260,38 +260,7 @@
 
         <div class="np-block np-admin" id="new-person-admin">
           <h3 class="np-head">For the admin</h3>
-          <ol class="np-steps">
-            <li>
-              <p class="np-step">On the server, make the person's own sync invite.</p>
-              <pre class="np-cmd"><code>sudo rvault-sync-server invite create --app rCamMonitor --label "Example Laptop"</code></pre>
-            </li>
-            <li>
-              <p class="np-step">Open <strong>Settings → Shared</strong>. Click <strong>Create Shared Vault</strong>.</p>
-              <figure><img src="images/admin-1-create-button.png" alt="Settings, Shared tab, with the Create Shared Vault button outlined in red." width="756" height="347" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Enter a name and shared passphrase. Click <strong>Create</strong>.</p>
-              <figure><img src="images/admin-2-create-dialog.png" alt="Create shared vault dialog with a name filled in, a shared passphrase field, and the Create button outlined in red." width="500" height="417" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Open the <strong>Cameras</strong> tab. Click <strong>Add Cameras…</strong>.</p>
-              <figure><img src="images/admin-3-add-cameras.png" alt="Shared vault card on the Cameras tab, with the Add Cameras button outlined in red." width="726" height="322" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Open the <strong>Access</strong> tab. Click <strong>Members</strong>.</p>
-              <figure><img src="images/admin-4-access.png" alt="Shared vault card on the Access tab, with the Members button outlined in red." width="726" height="559" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Click <strong>+ Add Member</strong>. Pick a role. Click <strong>Save Members</strong>.</p>
-              <figure><img src="images/admin-5-members.png" alt="Members dialog listing example members, with the + Add Member button outlined in red." width="780" height="389" loading="lazy"></figure>
-            </li>
-            <li>
-              <p class="np-step">Click <strong>Invite</strong> on the <strong>Access</strong> tab, then <strong>Copy Invite Code</strong>.</p>
-              <figure><img src="images/admin-6-invite.png" alt="Invite dialog with a QR code for an example shared vault, and the Copy Invite Code button outlined in red." width="580" height="640" loading="lazy"></figure>
-            </li>
-          </ol>
-          <p class="np-step np-after">Send the invite by email. Send the passphrase by text or phone.</p>
-          <p class="np-step np-after">Inviting people now, and removing them: <a href="#members">12. Members</a>.</p>
+          <p class="np-step">To invite people or remove them, see <a href="#members">12. Members</a>.</p>
         </div>
 
         <div class="np-block np-user" id="new-person-user">
@@ -310,7 +279,7 @@
             </li>
             <li>
               <p class="np-step">Paste the shared invite. Enter the shared passphrase. Click <strong>Join</strong>.</p>
-              <figure><img src="images/person-3-join-dialog.png" alt="Join shared vault dialog with an example invite pasted and the message Invite ready — sync.example.com. The Shared passphrase field and Join button are outlined in red." width="500" height="552" loading="lazy"></figure>
+              <figure><img class="np-dialog" src="images/share-8-join.png" alt="Join shared vault dialog with an example invite pasted and Invite ready — sync.example.com shown. The invite code field, the Shared passphrase field and the Join button are outlined in red." width="500" height="567" loading="lazy"></figure>
             </li>
           </ol>
           <h4 class="np-sub">On your phone</h4>
