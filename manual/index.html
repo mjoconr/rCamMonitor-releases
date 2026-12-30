@@ -38,6 +38,7 @@
     .np, .np-block, .np-steps, .np-steps > li, .np-steps figure { min-width: 0; max-width: 100%; }
     .np-steps img { display: block; max-width: 100%; height: auto; border: 1px solid #2b3040; border-radius: 10px; }
     .np-steps img[src*="phone-"] { max-width: min(340px, 100%); }
+    .np-steps img.np-dialog { max-width: min(560px, 100%); }
     .np-steps img[src*="dialog"], .np-steps img[src*="members"], .np-steps img[src*="invite"] { max-width: min(560px, 100%); }
     .np-cmd { background: #0f1115; border: 1px solid #2b3040; border-radius: 8px; padding: 10px 12px; margin: 0; max-width: 100%; }
     .np-cmd code { background: none; border: 0; padding: 0; font-size: 1.05rem; white-space: pre-wrap; overflow-wrap: anywhere; }
@@ -77,6 +78,7 @@
         <li><a href="#sync">9. The sync button</a></li>
         <li><a href="#updates">10. Updates</a></li>
         <li><a href="#new-person">11. Setting up a new person</a></li>
+        <li><a href="#members">12. Members: sharing cameras with other people</a></li>
       </ol>
     </nav>
 
@@ -289,6 +291,7 @@
             </li>
           </ol>
           <p class="np-step np-after">Send the invite by email. Send the passphrase by text or phone.</p>
+          <p class="np-step np-after">Inviting people now, and removing them: <a href="#members">12. Members</a>.</p>
         </div>
 
         <div class="np-block np-user" id="new-person-user">
@@ -334,6 +337,82 @@
               <tr><td>Shared cameras disappeared</td><td>Access was removed. Ask the admin.</td></tr>
             </tbody>
           </table>
+        </div>
+      </section>
+
+      <section id="members" class="np">
+        <h2>12. Members: sharing cameras with other people</h2>
+
+        <div class="np-block np-admin" id="members-invite">
+          <h3 class="np-head">Invite someone</h3>
+          <ol class="np-steps">
+            <li>
+              <p class="np-step">Open <strong>Settings → Shared</strong>. On the shared vault, click <strong>Access</strong>.</p>
+              <figure><img src="images/share-1-access.png" alt="Settings, Shared tab, with an example shared vault card. The Access tab on the card is outlined in red." width="756" height="705" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Click <strong>Invite</strong>.</p>
+              <figure><img src="images/share-2-button.png" alt="Shared vault card on the Access tab, with the Invite button outlined in red." width="726" height="559" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Type their name. Pick a role. Click <strong>Create</strong>.</p>
+              <figure><img class="np-dialog" src="images/share-3-name-role.png" alt="Invite dialog with the name Sam typed and the role set to Viewer. The Name field, the Role list and the Create button are outlined in red." width="580" height="357" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Click <strong>Copy Invite Code</strong>.</p>
+              <figure><img class="np-dialog" src="images/share-4-copy-code.png" alt="Invite dialog for Sam with a QR code for an example invite. The Copy Invite Code button is outlined in red." width="580" height="618" loading="lazy"></figure>
+            </li>
+          </ol>
+          <p class="np-step np-after">Send the code one way, such as by text. Send the shared passphrase another way.</p>
+          <p class="np-step np-after">Repeat once for each shared vault they should see.</p>
+        </div>
+
+        <div class="np-block" id="members-roles">
+          <h3 class="np-head">Which role?</h3>
+          <table class="np-table">
+            <thead><tr><th>Role</th><th>What they can do</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Viewer</strong></td><td>Watch cameras and snapshots. No PTZ.</td></tr>
+              <tr><td><strong>Operator</strong></td><td>Watch, and move PTZ cameras.</td></tr>
+              <tr><td><strong>Admin</strong></td><td>Watch, use PTZ, edit cameras and panels, invite and remove members.</td></tr>
+            </tbody>
+          </table>
+          <p class="np-step np-after">Most people: <strong>Viewer</strong>.</p>
+        </div>
+
+        <div class="np-block np-user" id="members-join">
+          <h3 class="np-head">For the member: join</h3>
+          <ol class="np-steps">
+            <li>
+              <p class="np-step">First set up your <strong>own vault</strong>: <a href="#new-person-user">Setting up a new person</a>.</p>
+              <figure>
+                <img src="images/person-1-sync.png" alt="Settings, Sync tab, with the Use an Invite Code card. The Invite code field, Master password field and Connect &amp; Sync button are outlined in red." width="860" height="1365" loading="lazy">
+              </figure>
+            </li>
+            <li>
+              <p class="np-step">Open <strong>Settings → Shared</strong>. Click <strong>Join with Invite</strong>.</p>
+              <figure><img src="images/share-7-join-button.png" alt="Settings, Shared tab, with the Join with Invite button outlined in red." width="756" height="347" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Paste the code. Enter the shared passphrase. Click <strong>Join</strong>.</p>
+              <figure><img class="np-dialog" src="images/share-8-join.png" alt="Join shared vault dialog with an example invite pasted and Invite ready — sync.example.com shown. The invite code field, the Shared passphrase field and the Join button are outlined in red." width="500" height="567" loading="lazy"></figure>
+            </li>
+          </ol>
+        </div>
+
+        <div class="np-block np-admin" id="members-remove">
+          <h3 class="np-head">See members and remove someone</h3>
+          <ol class="np-steps">
+            <li>
+              <p class="np-step">On the <strong>Access</strong> tab, click <strong>Members</strong>.</p>
+              <figure><img src="images/share-5-list-button.png" alt="Shared vault card on the Access tab, with the Members button outlined in red." width="726" height="559" loading="lazy"></figure>
+            </li>
+            <li>
+              <p class="np-step">Click <strong>Revoke</strong> next to the person.</p>
+              <figure><img class="np-dialog" src="images/share-6-revoke.png" alt="Members dialog listing Example Admin and Sam, with the Revoke button next to Sam outlined in red." width="780" height="367" loading="lazy"></figure>
+            </li>
+          </ol>
+          <p class="np-step np-after">Revoke locks them out and deletes the shared cameras from their device.</p>
         </div>
       </section>
 
